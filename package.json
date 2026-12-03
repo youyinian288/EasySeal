@@ -1,0 +1,39 @@
+{
+  "name": "easy-seal",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build && node scripts/generate-service-worker.cjs",
+    "prebuild": "node scripts/generate-template-previews.cjs",
+    "build:all": "python3 scripts/split-seal-font.py && npm run build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node tests/pdf-export.cjs && node tests/seal-render.cjs"
+  },
+  "dependencies": {
+    "canvas": "^3.2.0",
+    "clsx": "^2.1.1",
+    "dexie": "^4.2.1",
+    "lucide-react": "^0.546.0",
+    "next": "15.5.6",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^2.16.105",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "tailwind-merge": "^3.3.1",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

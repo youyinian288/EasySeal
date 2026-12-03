@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind v4 默认的 dark: 变体跟随系统 prefers-color-scheme。
+ * 这里改为 class 策略，让手动切换的 .dark（以及 data-theme）真正生效。
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 甲骨文字体回退机制 */
+.oracle-font {
+  font-family: 
+    'Oracle Bone Script',
+    'Noto Sans CJK SC',
+    'Source Han Serif SC',
+    'Noto Serif CJK SC',
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    'SimSun',
+    serif;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 甲骨文字体变体 */
+.oracle-font-bold {
+  font-family: 
+    'Oracle Bone Script',
+    'Noto Sans CJK SC',
+    'Source Han Serif SC',
+    'Noto Serif CJK SC',
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    'SimSun',
+    serif;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --background: 255 255 255;
+  --foreground: 12 10 9;
+  --card: 255 255 255;
+  --muted: 241 241 241;
+  --muted-foreground: 102 102 102;
+  --border: 226 226 226;
+  --ring: 220 38 38;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: 15 15 15;
+  --foreground: 246 246 246;
+  --card: 23 23 23;
+  --muted: 36 36 36;
+  --muted-foreground: 160 160 160;
+  --border: 60 60 60;
+  --ring: 248 113 113;
+}
+
+@layer base {
+  /* 原生下拉菜单使用成对的主题背景色和文字色。 */
+  select :is(option, optgroup) {
+    background-color: rgb(var(--card));
+    color: rgb(var(--foreground));
+  }
+}
+
+* {
+  @apply border-[rgb(var(--border))];
+}
+
+body {
+  @apply font-sans;
+}
+
+#__next {
+  @apply min-h-screen;
+}
+
+main {
+  @apply flex-1;
+}
+
+/* 卡片背景随主题切换 */
+.bg-card {
+  @apply bg-[rgb(var(--card))];
+}
+
+/* 优化muted样式 */
+.bg-muted {
+  @apply bg-[rgb(var(--muted))];
+}
+
+.text-muted-foreground {
+  @apply text-[rgb(var(--muted-foreground))];
+}
+
+.border-ring {
+  @apply border-[rgb(var(--ring))];
+}
